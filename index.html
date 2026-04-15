@@ -1,1 +1,657 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfamart Run 2026 - Ticket Purchase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        .header {
+            background: white;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .event-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .event-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+            font-size: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-icon {
+            width: 30px;
+            height: 30px;
+            background: #e0f7fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #17A2B8;
+            font-size: 16px;
+        }
+
+        .info-text p:first-child {
+            font-size: 10px;
+            color: #999;
+            text-transform: uppercase;
+        }
+
+        .info-text p:last-child {
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e0e0e0;
+            background: white;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #999;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: #17A2B8;
+            border-bottom-color: #17A2B8;
+        }
+
+        /* CONTENT */
+        .content {
+            padding: 20px;
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        /* DESCRIPTION TAB */
+        .description-text {
+            line-height: 1.6;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* TICKET TAB */
+        .ticket-card {
+            background: #e0f7fa;
+            border: 2px solid #17A2B8;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .ticket-card::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 30px;
+            height: 30px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .ticket-category {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .form-label .required {
+            color: #e74c3c;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .price-section {
+            border-top: 2px dashed #17A2B8;
+            padding-top: 15px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-label {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .price-amount {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .btn-select {
+            background: #17A2B8;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .btn-select:hover {
+            background: #138496;
+        }
+
+        .voucher-section {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .voucher-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .btn-check {
+            background: #17A2B8;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-check:hover {
+            background: #138496;
+        }
+
+        .total-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .btn-buy {
+            width: 100%;
+            padding: 15px;
+            background: #17A2B8;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-buy:hover {
+            background: #138496;
+        }
+
+        /* PAYMENT PAGE */
+        .payment-container {
+            padding: 20px;
+        }
+
+        .payment-method-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .qris-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .qris-image {
+            max-width: 300px;
+            width: 100%;
+            margin: 0 auto;
+            border-radius: 10px;
+        }
+
+        .payment-details {
+            background: #f0f8ff;
+            border: 2px solid #17A2B8;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .detail-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .payment-instructions {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .btn-registration {
+            width: 100%;
+            padding: 15px;
+            background: #17A2B8;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-registration:hover {
+            background: #138496;
+        }
+
+        /* THANK YOU PAGE */
+        .thank-you-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #17A2B8 0%, #138496 100%);
+            color: white;
+        }
+
+        .thank-you-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .thank-you-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .thank-you-subtitle {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .confirmation-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .confirmation-text {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .btn-home {
+            background: white;
+            color: #17A2B8;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-home:hover {
+            background: #f0f0f0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .event-info {
+                grid-template-columns: 1fr;
+            }
+
+            .ticket-card {
+                padding: 15px;
+            }
+
+            .thank-you-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- PAGE 1: TICKET SELECTION -->
+        <div id="page1" class="page active">
+            <!-- HEADER -->
+            <div class="header">
+                <div class="event-title">ALFAMART RUN 2026</div>
+                <div class="event-info">
+                    <div class="info-item">
+                        <div class="info-icon">📅</div>
+                        <div class="info-text">
+                            <p>Date</p>
+                            <p>18 OKTOBER 2026</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">🏷️</div>
+                        <div class="info-text">
+                            <p>Categories</p>
+                            <p>10K | 5K</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-text">
+                            <p>Location</p>
+                            <p>Plaza Parkir Timur Senayan - GBK</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABS -->
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab(0)">DESCRIPTION</div>
+                <div class="tab" onclick="switchTab(1)">TICKET</div>
+            </div>
+
+            <!-- DESCRIPTION CONTENT -->
+            <div class="content active">
+                <div class="description-text">
+                    <p><strong>ALFAMART RUN 2026</strong></p>
+                    <p style="margin-top: 15px;">
+                        Alfamart Run kembali hadir di tahun 2026 sebagai perayaan lima tahun perjalanan yang konsisten, kuat, dan penuh makna. Sejak pertama kali digelar pada 2022, Alfamart Run terus menghadirkan peningkatan di setiap penyelenggaraan, menjadikannya bukan sekadar ajang lari, melainkan sebuah gerakan yang memberi kesan para pesertanya.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        Setiap langkah dan setiap kilometer yang ditempuh merupakan esensi Alfamart Run. Dengan menggabungkan olahraga dan hiburan, Alfamart Run menghadirkan pengalaman yang berkesan, bukan hanya untuk dikenang, tetapi juga untuk dirindukan dan diulang setiap tahunnya.
+                    </p>
+                </div>
+            </div>
+
+            <!-- TICKET CONTENT -->
+            <div class="content">
+                <!-- 5K CARD -->
+                <div class="ticket-card">
+                    <div class="ticket-category">5K</div>
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>Category</label>
+                        <select class="form-select">
+                            <option>-- Select --</option>
+                            <option>5K Regular</option>
+                            <option>5K VIP</option>
+                        </select>
+                    </div>
+                    <div class="price-section">
+                        <div>
+                            <div class="price-label">Start From</div>
+                            <div class="price-amount">Rp 600.000</div>
+                        </div>
+                        <button class="btn-select" onclick="selectTicket('5K', 600000)">SELECT</button>
+                    </div>
+                </div>
+
+                <!-- 10K CARD -->
+                <div class="ticket-card">
+                    <div class="ticket-category">10K</div>
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>Category</label>
+                        <select class="form-select">
+                            <option>-- Select --</option>
+                            <option>10K Regular</option>
+                            <option>10K VIP</option>
+                        </select>
+                    </div>
+                    <div class="price-section">
+                        <div>
+                            <div class="price-label">Start From</div>
+                            <div class="price-amount">Rp 600.000</div>
+                        </div>
+                        <button class="btn-select" onclick="selectTicket('10K', 600000)">SELECT</button>
+                    </div>
+                </div>
+
+                <!-- VOUCHER SECTION -->
+                <div class="voucher-section">
+                    <input type="text" class="voucher-input" placeholder="Ticket Code/Voucher" id="voucherInput">
+                    <button class="btn-check">CHECK</button>
+                </div>
+
+                <!-- TOTAL SECTION -->
+                <div class="total-section">
+                    <span>Total</span>
+                    <span id="totalPrice">Rp 0</span>
+                </div>
+
+                <!-- BUY BUTTON -->
+                <button class="btn-buy" onclick="goToPayment()">BUY TICKET</button>
+            </div>
+        </div>
+
+        <!-- PAGE 2: PAYMENT -->
+        <div id="page2" class="page" style="display: none;">
+            <div class="header">
+                <div class="event-title">ALFAMART RUN 2026</div>
+                <button onclick="goBack()" style="position: absolute; left: 20px; top: 20px; background: none; border: none; font-size: 20px; cursor: pointer;">←</button>
+            </div>
+
+            <div class="payment-container">
+                <div class="payment-method-title">METODE PEMBAYARAN</div>
+
+                <!-- QRIS IMAGE -->
+                <div class="qris-container">
+                    <img src="https://horizons-cdn.hostinger.com/18a4119a-c10c-436b-aaef-8e6da9b47d83/63c20f5282258723223d19d845d2bf97.jpg" alt="QRIS Code" class="qris-image">
+                </div>
+
+                <!-- PAYMENT DETAILS -->
+                <div class="payment-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Kategori</span>
+                        <span class="detail-value" id="detailCategory">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Harga</span>
+                        <span class="detail-value" id="detailPrice">Rp 0</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Order ID</span>
+                        <span class="detail-value" id="detailOrderId">-</span>
+                    </div>
+                </div>
+
+                <!-- PAYMENT INSTRUCTIONS -->
+                <div class="payment-instructions">
+                    <strong>Cara Pembayaran:</strong><br>
+                    1. Buka aplikasi pembayaran yang mendukung QRIS<br>
+                    2. Scan QR Code di atas<br>
+                    3. Konfirmasi detail pembayaran<br>
+                    4. Selesaikan pembayaran<br><br>
+                    Untuk informasi lebih lanjut: www.aspi-qris.id
+                </div>
+
+                <!-- REGISTRATION BUTTON -->
+                <button class="btn-registration" onclick="goToThankYou()">REGISTRATION</button>
+            </div>
+        </div>
+
+        <!-- PAGE 3: THANK YOU -->
+        <div id="page3" class="page" style="display: none;">
+            <div class="thank-you-container">
+                <div class="thank-you-icon">✓</div>
+                <div class="thank-you-title">THANK YOU FOR REGISTERING</div>
+                <div class="thank-you-subtitle">ALFAMART RUN 2026</div>
+
+                <div class="confirmation-box">
+                    <div class="confirmation-text">
+                        <strong>Registrasi Anda Berhasil!</strong><br><br>
+                        Nomor Konfirmasi: <strong id="confirmationNumber">-</strong><br><br>
+                        Event: Alfamart Run 2026<br>
+                        Tanggal: 18 Oktober 2026<br>
+                        Lokasi: Plaza Parkir Timur Senayan - GBK<br>
+                        Kategori: <strong id="thankYouCategory">-</strong><br><br>
+                        Cek email Anda untuk detail lebih lanjut.
+                    </div>
+                </div>
+
+                <button class="btn-home" onclick="goHome()">KEMBALI KE BERANDA</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedTicket = {
+            category: '',
+            price: 0
+        };
+
+        function switchTab(index) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.content');
+            
+            tabs.forEach((tab, i) => {
+                tab.classList.toggle('active', i === index);
+            });
+            
+            contents.forEach((content, i) => {
+                content.classList.toggle('active', i === index);
+            });
+        }
+
+        function selectTicket(category, price) {
+            selectedTicket.category = category;
+            selectedTicket.price = price;
+            document.getElementById('totalPrice').textContent = `Rp ${price.toLocaleString('id-ID')}`;
+            alert(`${category} dipilih - Rp ${price.toLocaleString('id-ID')}`);
+        }
+
+        function goToPayment() {
+            if (!selectedTicket.category) {
+                alert('Pilih kategori tiket terlebih dahulu!');
+                return;
+            }
+
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'block';
+
+            // Set payment details
+            document.getElementById('detailCategory').textContent = selectedTicket.category;
+            document.getElementById('detailPrice').textContent = `Rp ${selectedTicket.price.toLocaleString('id-ID')}`;
+            document.getElementById('detailOrderId').textContent = `ALF-${Date.now()}`;
+        }
+
+        function goBack() {
+            document.getElementById('page2').style.display = 'none';
+            document.getElementById('page1').style.display = 'block';
+        }
+
+        function goToThankYou() {
+            document.getElementById('page2').style.display = 'none';
+            document.getElementById('page3').style.display = 'block';
+
+            // Set thank you details
+            document.getElementById('confirmationNumber').textContent = `ALF-${Date.now()}`;
+            document.getElementById('thankYouCategory').textContent = selectedTicket.category;
+        }
+
+        function goHome() {
+            document.getElementById('page3').style.display = 'none';
+            document.getElementById('page1').style.display = 'block';
+            selectedTicket = { category: '', price: 0 };
+            document.getElementById('totalPrice').textContent = 'Rp 0';
+        }
+    </script>
+</body>
+</html>
